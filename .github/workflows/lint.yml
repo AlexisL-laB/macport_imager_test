@@ -1,0 +1,10 @@
+name: port lint
+on: [push]
+jobs:
+  lint:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: melusina-org/setup-macports@v1
+      - name: Lint
+        run: sudo port lint --nitpick --port-url ./ports/devel/monprojet
